@@ -9,7 +9,7 @@ import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/select_country.screen.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/presentation/providers/onboarding_notifier.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/presentation/providers/onboarding_notifier.dart';
 import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/custom_container/custom_container.widget.dart';
 
 class FinalOnboardingPage extends ConsumerStatefulWidget {

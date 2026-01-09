@@ -7,6 +7,7 @@ import 'package:niklaar_fintech_smartrob/features/profile_setup/domain/repositor
 class ProfileSetupRepositoryImpl implements IProfileSetupRepository {
   ProfileSetupRepositoryImpl();
 
+  /// Persists authentication tokens if they exist in the user model.
   Future<void> _saveTokensIfPresent(UserModel user) async {
     if (user.accessToken != null && user.accessToken!.isNotEmpty) {
       await saveTokens(user.accessToken!, user.refreshToken ?? '');

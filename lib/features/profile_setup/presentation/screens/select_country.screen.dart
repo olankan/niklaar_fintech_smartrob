@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:niklaar_fintech_smartrob/core/components/constants.dart';
 import 'package:niklaar_fintech_smartrob/core/components/image_constant.dart';
+import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/customSnackbar/customSnackbar.widget.dart';
 import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/basic_info.screen.dart';
 import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/custom_container/custom_container.widget.dart';
@@ -89,7 +90,7 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => context.go('/login-screen'),
+            onPressed: () => CustomSnackBar.normal(context, 'Coming Soon...'),
             child: Text(
               'Sign In',
               style: AppTextTheme.regular14x4.copyWith(
@@ -172,41 +173,46 @@ class _SelectCountryScreenState extends State<SelectCountryScreen> {
 
                     return CustomContainer(
                       onTap: () => _onCountrySelected(country),
-                      padding: EdgeInsets.symmetric(vertical: 12.h),
+                      // padding removed to fix hit test area
                       backgroundColor: isSelected
                           ? primaryColor.withOpacity(0.05)
                           : Colors.transparent,
-                          useInkWell: false,
+                      useInkWell: false,
                       radius: 8.r,
                       child: Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: isSelected ? 6.w : 0,
+                          vertical: 12.h,
                         ),
-                        child: Row(
-                          children: [
-                            Text(
-                              country.flagEmoji,
-                              style: TextStyle(fontSize: 24.sp),
-                            ),
-                            12.horizontalSpace,
-                            Expanded(
-                              child: Text(
-                                country.name,
-                                style: AppTextTheme.regular14x4.copyWith(
-                                  color: Colors.black,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
+                        child: Container(
+                          color: Colors
+                              .transparent, // Ensure hit test works on full area
+                          child: Row(
+                            children: [
+                              Text(
+                                country.flagEmoji,
+                                style: TextStyle(fontSize: 24.sp),
+                              ),
+                              12.horizontalSpace,
+                              Expanded(
+                                child: Text(
+                                  country.name,
+                                  style: AppTextTheme.regular14x4.copyWith(
+                                    color: Colors.black,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w600
+                                        : FontWeight.w400,
+                                  ),
                                 ),
                               ),
-                            ),
-                            if (isSelected)
-                              const Icon(
-                                Icons.check_circle,
-                                color: primaryColor,
-                                size: 20,
-                              ),
-                          ],
+                              if (isSelected)
+                                const Icon(
+                                  Icons.check_circle,
+                                  color: primaryColor,
+                                  size: 20,
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     );

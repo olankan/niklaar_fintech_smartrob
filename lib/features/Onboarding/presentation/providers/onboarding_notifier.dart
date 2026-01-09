@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:niklaar_fintech_smartrob/core/shared/service locator/service_locator.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/usecases/complete_onboarding_usecase.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 
 part 'onboarding_notifier.g.dart';
 

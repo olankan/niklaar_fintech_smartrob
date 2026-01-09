@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 
+/// A widget representing a single slide in the onboarding flow.
+///
+/// Displays a title, description, and an illustrative image.
 class ReusableOnboardingPage extends StatelessWidget {
   const ReusableOnboardingPage({
     super.key,
@@ -29,7 +32,7 @@ class ReusableOnboardingPage extends StatelessWidget {
             ),
             17.verticalSpace,
             Padding(
-              padding:   EdgeInsets.symmetric(horizontal: 26.0.w),
+              padding: EdgeInsets.symmetric(horizontal: 26.0.w),
               child: Text(
                 description,
                 textAlign: TextAlign.center,
@@ -43,7 +46,7 @@ class ReusableOnboardingPage extends StatelessWidget {
         ),
         const Spacer(),
         // 44.verticalSpace,
-        Image.asset(imageUrl, width: 720.w, height: 518.h, fit: BoxFit.cover,),
+        Image.asset(imageUrl, width: 720.w, height: 518.h, fit: BoxFit.cover),
       ],
     );
   }

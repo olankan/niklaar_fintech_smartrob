@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:niklaar_fintech_smartrob/core/shared/session/session_manager.dart';
- 
+
 // Singleton FlutterSecureStorage instance
+/// A singleton wrapper around [FlutterSecureStorage].
+///
+/// Ensures a single instance is used throughout the app with the correct
+/// platform-specific options (e.g., encrypted shared preferences on Android).
 class SecureStorage {
   SecureStorage._privateConstructor();
 
@@ -25,6 +29,10 @@ bool forceRedirectToLogin = false;
 String? _inMemoryAccessToken;
 String? _inMemoryRefreshToken;
 
+/// Loads tokens from secure storage into memory on app startup.
+///
+/// This reduces the need for async storage reads during active usage.
+/// Handles potential storage corruption by clearing data if reading fails.
 Future<void> warmUpTokenMemory() async {
   try {
     _inMemoryAccessToken = await storage.read(key: 'access_token');
@@ -56,6 +64,7 @@ Future<void> warmUpTokenMemory() async {
 }
 
 // Get access token: check memory first, fallback to secure storage
+/// Retrieves the access token, prioritizing the in-memory cache.
 Future<String?> getAccessToken() async {
   try {
     if (_inMemoryAccessToken != null) return _inMemoryAccessToken;
@@ -69,6 +78,7 @@ Future<String?> getAccessToken() async {
 }
 
 // Get refresh token: check memory first, fallback to secure storage
+/// Retrieves the refresh token, prioritizing the in-memory cache.
 Future<String?> getRefreshToken() async {
   try {
     if (_inMemoryRefreshToken != null) return _inMemoryRefreshToken;
@@ -82,6 +92,7 @@ Future<String?> getRefreshToken() async {
 }
 
 // Save tokens to memory and storage
+/// Persists new tokens to both in-memory cache and secure storage.
 Future<void> saveTokens(String accessToken, String refreshToken) async {
   try {
     _inMemoryAccessToken = accessToken;

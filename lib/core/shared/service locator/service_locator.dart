@@ -10,14 +10,20 @@ import 'package:niklaar_fintech_smartrob/features/profile_setup/domain/usecases/
 import 'package:niklaar_fintech_smartrob/features/profile_setup/domain/usecases/login_usecase.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/domain/usecases/register_step_one_usecase.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/domain/usecases/register_step_two_usecase.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/data/datasources/onboarding_local_datasource.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/data/repositories/onboarding_repository_impl.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/repositories/onboarding_repository.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/usecases/check_onboarding_status_usecase.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/usecases/complete_onboarding_usecase.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/data/datasources/onboarding_local_datasource.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/data/repositories/onboarding_repository_impl.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/usecases/check_onboarding_status_usecase.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/usecases/complete_onboarding_usecase.dart';
 
 final sl = GetIt.instance;
 
+/// Initializes the Service Locator (GetIt) for dependency injection.
+///
+/// Registers singletons and lazy singletons for:
+/// - Core services (Storage, Session)
+/// - Data sources and Repositories
+/// - Use cases for various features
 void initializeServiceLocator() {
   // Create a single instance of FlutterSecureStorage
   const storage = FlutterSecureStorage();

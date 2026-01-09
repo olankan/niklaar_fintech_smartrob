@@ -1,4 +1,4 @@
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/repositories/onboarding_repository.dart';
 
 class CompleteOnboardingUseCase {
   final IOnboardingRepository _repository;

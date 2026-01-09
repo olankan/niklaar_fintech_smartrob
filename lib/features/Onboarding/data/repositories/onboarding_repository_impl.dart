@@ -1,6 +1,9 @@
-import 'package:niklaar_fintech_smartrob/features/Onboarding/data/datasources/onboarding_local_datasource.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/domain/repositories/onboarding_repository.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/data/datasources/onboarding_local_datasource.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/domain/repositories/onboarding_repository.dart';
 
+/// Implementation of [IOnboardingRepository].
+///
+/// Delegates data persistence to [IOnboardingLocalDataSource].
 class OnboardingRepositoryImpl implements IOnboardingRepository {
   final IOnboardingLocalDataSource _localDataSource;
 

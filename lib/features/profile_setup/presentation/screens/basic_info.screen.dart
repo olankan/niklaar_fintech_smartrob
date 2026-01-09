@@ -5,6 +5,7 @@ import 'package:form_field_validator/form_field_validator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:niklaar_fintech_smartrob/core/components/constants.dart';
 import 'package:niklaar_fintech_smartrob/core/components/image_constant.dart';
+import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/customSnackbar/customSnackbar.widget.dart';
 import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,10 @@ import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/pro
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/username.screen.dart';
 import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/custom_container/custom_container.widget.dart';
 
+/// Screen for collecting basic user information (Name, Email, Phone).
+///
+/// This is the first step in the registration process. It validates inputs
+/// and enables the "Continue" button only when the form is valid.
 class BasicInfoScreen extends ConsumerStatefulWidget {
   static const path = '/basic-info';
   const BasicInfoScreen({super.key});
@@ -80,67 +85,6 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
     );
   }
 
-  Widget _buildTextField({
-    required String label,
-    required String hint,
-    required TextEditingController controller,
-    required String? Function(String?) validator,
-    TextInputType keyboardType = TextInputType.text,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: AppTextTheme.regular14x4.copyWith(
-            color: Colors.black,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        8.verticalSpace,
-        TextFormField(
-          controller: controller,
-          validator: validator,
-          keyboardType: keyboardType,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: AppTextTheme.regular14x4.copyWith(
-              color: Colors.grey.shade300,
-            ),
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: 16.w,
-              vertical: 14.h,
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: BorderSide(color: Colors.grey.shade300),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: BorderSide(color: Colors.grey.shade300),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: BorderSide(color: primaryColor),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: const BorderSide(color: Colors.red),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.r),
-              borderSide: const BorderSide(color: Colors.red),
-            ),
-          ),
-          style: AppTextTheme.regular14x4.copyWith(color: Colors.black),
-        ),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -159,7 +103,7 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
         title: SvgPicture.asset(ImageConstant.imgLogo, height: 28.h),
         actions: [
           TextButton(
-            onPressed: () => context.go('/login-screen'),
+            onPressed: () =>  CustomSnackBar.normal(context, 'Coming Soon...'),
             child: Text(
               'Sign In',
               style: AppTextTheme.regular14x4.copyWith(
@@ -211,7 +155,7 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
                       32.verticalSpace,
 
                       // Form
-                      _buildTextField(
+                      buildTextField(
                         label: 'First Name',
                         hint: 'Stephen',
                         controller: _firstNameController,
@@ -221,7 +165,7 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
                         keyboardType: TextInputType.name,
                       ),
                       16.verticalSpace,
-                      _buildTextField(
+                      buildTextField(
                         label: 'Last Name',
                         hint: 'Reign',
                         controller: _lastNameController,
@@ -231,7 +175,7 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
                         keyboardType: TextInputType.name,
                       ),
                       16.verticalSpace,
-                      _buildTextField(
+                      buildTextField(
                         label: 'Email Address',
                         hint: 'stephenreign@gmail.com',
                         controller: _emailController,
@@ -244,7 +188,7 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
                         keyboardType: TextInputType.emailAddress,
                       ),
                       16.verticalSpace,
-                      _buildTextField(
+                      buildTextField(
                         label: 'Phone Number',
                         hint: '000000000000',
                         controller: _phoneController,
@@ -317,3 +261,64 @@ class _BasicInfoScreenState extends ConsumerState<BasicInfoScreen> {
     );
   }
 }
+
+  Widget buildTextField({
+    required String label,
+    required String hint,
+    required TextEditingController controller,
+    required String? Function(String?) validator,
+    TextInputType keyboardType = TextInputType.text,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: AppTextTheme.medium14x5.copyWith(
+            color: Colors.black,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        8.verticalSpace,
+        TextFormField(
+          controller: controller,
+          validator: validator,
+          keyboardType: keyboardType,
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: AppTextTheme.regular14x4.copyWith(
+              color: Color(0xff1e1e1e).withValues(alpha: 0.2),
+            ),
+            filled: true,
+            fillColor: Colors.white,
+            contentPadding: EdgeInsets.symmetric(
+              horizontal: 16.w,
+              vertical: 14.h,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: Colors.grey.shade300),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: BorderSide(color: primaryColor),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: const BorderSide(color: Colors.red),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8.r),
+              borderSide: const BorderSide(color: Colors.red),
+            ),
+          ),
+          style: AppTextTheme.regular14x4.copyWith(color: Colors.black),
+        ),
+      ],
+    );
+  }

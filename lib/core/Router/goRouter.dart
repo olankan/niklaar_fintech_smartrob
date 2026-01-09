@@ -6,12 +6,15 @@ import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/scr
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/username.screen.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/create_password.screen.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/account_success.screen.dart';
-import 'package:niklaar_fintech_smartrob/features/Onboarding/presentation/pages/onboarding.screen.dart';
+import 'package:niklaar_fintech_smartrob/features/onboarding/presentation/pages/onboarding.screen.dart';
 import 'package:niklaar_fintech_smartrob/features/home/presentation/pages/home.screen.dart';
 import 'package:niklaar_fintech_smartrob/features/splash_screen/presentation/screens/splash.screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
+/// Helper function to build a page with a fade transition.
+///
+/// This provides a smooth visual experience when navigating between screens.
 CustomTransitionPage<T> _buildFadeTransitionPage<T>({
   required Widget child,
   required LocalKey key,
@@ -26,6 +29,10 @@ CustomTransitionPage<T> _buildFadeTransitionPage<T>({
   );
 }
 
+/// The main routing configuration for the application.
+///
+/// Uses [GoRouter] to manage navigation. All routes use the fade transition
+/// defined in [_buildFadeTransitionPage].
 final GoRouter router = GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: SplashScreen.path,

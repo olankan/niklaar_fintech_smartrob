@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 
+/// The main dashboard screen of the application.
+///
+/// Displayed after successful authentication using [HomeScreen.path] ('/home').
 class HomeScreen extends StatelessWidget {
   static const path = '/home';
 

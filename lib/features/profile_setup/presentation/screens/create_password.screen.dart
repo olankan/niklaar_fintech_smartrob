@@ -6,6 +6,7 @@ import 'package:form_field_validator/form_field_validator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:niklaar_fintech_smartrob/core/components/constants.dart';
 import 'package:niklaar_fintech_smartrob/core/components/image_constant.dart';
+import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/customSnackbar/customSnackbar.widget.dart';
 import 'package:niklaar_fintech_smartrob/core/theme/app_text_theme.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/providers/notifiers/profile_setup_notifier.dart';
 import 'package:niklaar_fintech_smartrob/features/profile_setup/presentation/screens/account_success.screen.dart';
@@ -109,7 +110,7 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
       children: [
         Text(
           label,
-          style: AppTextTheme.regular14x4.copyWith(
+          style: AppTextTheme.medium14x5.copyWith(
             color: Colors.black,
             fontWeight: FontWeight.w500,
           ),
@@ -169,11 +170,12 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar( backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
         shadowColor: Colors.white,
         foregroundColor: Colors.white,
         surfaceTintColor: Colors.white,
-         elevation: 0,
+        elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => context.pop(),
@@ -182,7 +184,7 @@ class _CreatePasswordScreenState extends ConsumerState<CreatePasswordScreen> {
         title: SvgPicture.asset(ImageConstant.imgLogo, height: 28.h),
         actions: [
           TextButton(
-            onPressed: () => context.go('/login-screen'),
+            onPressed: () =>  CustomSnackBar.normal(context, 'Coming Soon...'),
             child: Text(
               'Sign In',
               style: AppTextTheme.regular14x4.copyWith(
