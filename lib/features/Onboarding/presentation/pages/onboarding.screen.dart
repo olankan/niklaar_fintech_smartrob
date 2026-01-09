@@ -11,13 +11,6 @@ import 'package:niklaar_fintech_smartrob/core/components/image_constant.dart';
 import 'package:niklaar_fintech_smartrob/core/components/reusable_widgets/custom_container/custom_container.widget.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
-/// The primary screen for user onboarding.
-///
-/// detailed flow:
-/// 1. Displays a [PageView] with 4 informational slides and 1 final action slide.
-/// 2. Uses animations to hide specific UI elements (like "SKIP" and indicators)
-///    when reaching the final page.
-/// 3. Manages navigation logic via [GoRouter] or [Navigator] pop.
 class MainOnboardingScreen extends StatelessWidget {
   MainOnboardingScreen({super.key});
   static final path = '/onboarding';

@@ -2,13 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// A centralized collection of text styles used throughout the application.
-///
-/// This class provides static accessors for various font sizes and weights,
-/// ensuring design consistency. Naming convention follows: [weight][size]x[weight_index].
 class AppTextTheme {
-  // Helper method to create GoogleFonts Inter text styles
-  /// Creates a [TextStyle] using the Nunito font family.
   static TextStyle _style({
     required double fontSize,
     required FontWeight fontWeight,

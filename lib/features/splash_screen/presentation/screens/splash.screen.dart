@@ -7,12 +7,6 @@ import 'package:niklaar_fintech_smartrob/core/components/image_constant.dart';
 import 'package:niklaar_fintech_smartrob/features/onboarding/presentation/pages/onboarding.screen.dart';
 import 'package:flutter/services.dart';
 
-/// The initial screen displayed when the app launches.
-///
-/// Use this screen to perform startup tasks such as:
-/// - Checking authentication status.
-/// - Pre-loading data.
-/// - Determining initial navigation (Onboarding vs. Home).
 class SplashScreen extends ConsumerStatefulWidget {
   static const path = '/splash-screen';
   const SplashScreen({super.key});
